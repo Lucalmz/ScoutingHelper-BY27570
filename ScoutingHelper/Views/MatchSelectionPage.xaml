@@ -1,0 +1,62 @@
+﻿<Page x:Class="ScoutingHelper.Views.MatchSelectionPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Matches">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Matches" FontSize="20" Margin="0,0,0,8"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- My matches -->
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Matches" FontSize="16"/>
+                <ListBox x:Name="MyMatchesList" Height="320" Margin="0,6,0,6"
+                         DisplayMemberPath="Name" Background="#2D2D2D"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Open" Click="OpenMatch_Click" Margin="0,0,0,0" Style="{StaticResource RoundButtonStyle}"/>
+                    <Button Content="Join Selected" Click="JoinMatch_Click" Margin="8,0,0,0" Style="{StaticResource RoundButtonStyle}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Owned matches -->
+            <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                <TextBlock Text="Owned Matches" FontSize="16"/>
+                <ListBox x:Name="OwnedMatchesList" Height="320" Margin="0,6,0,6"
+                         DisplayMemberPath="Name" Background="#2D2D2D"/>
+                <StackPanel Orientation="Horizontal" >
+                    <Button Content="Open" Click="OpenOwned_Click" Margin="0,0,0,0" Style="{StaticResource RoundButtonStyle}"/>
+                    <Button Content="Manage Members / Requests" Click="ManageOwned_Click" Margin="8,0,0,0" Style="{StaticResource RoundButtonStyle}"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Create / Search -->
+            <StackPanel Grid.Column="2" Margin="12,0,0,0">
+                <GroupBox Header="Create Match">
+                    <StackPanel>
+                        <TextBlock Text="Match Name"/>
+                        <TextBox x:Name="NewMatchName"/>
+                        <TextBlock Text="Total Rounds"/>
+                        <TextBox x:Name="NewMatchRounds"/>
+                        <Button Content="Create" Click="CreateMatch_Click" Style="{StaticResource RoundButtonStyle}"/>
+                    </StackPanel>
+                </GroupBox>
+
+                <GroupBox Header="Join Existing">
+                    <StackPanel>
+                        <TextBlock Text="Select a match in 'My Matches' list and click 'Join Selected'." Foreground="{StaticResource Brush.Muted}"/>
+                    </StackPanel>
+                </GroupBox>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

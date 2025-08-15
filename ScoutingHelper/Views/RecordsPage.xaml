@@ -1,0 +1,52 @@
+﻿<Page x:Class="ScoutingHelper.Views.RecordsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Records">
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </Page.Resources>
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" >
+            <TextBlock Text="Round:" VerticalAlignment="Center"/>
+            <ComboBox x:Name="RoundFilter" Width="80" Margin="6,5,4,2"/>
+            <TextBlock Text="Team:" VerticalAlignment="Center"/>
+            <TextBox x:Name="TeamFilter" Width="120" Margin="5,6,30,2"/>
+            <Button Content="Search" Click="Search_Click" Style="{StaticResource RoundButtonStyle}" Margin="5,6,0,0"/>
+            <Button Content="Refresh" Click="Refresh_Click" Style="{StaticResource RoundButtonStyle}" Margin="5,6,0,0"/>
+        </StackPanel>
+
+        <DataGrid x:Name="RecordsGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,12,0,0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="60"/>
+                <DataGridTextColumn Header="Round" Binding="{Binding Round}" Width="80"/>
+                <DataGridTextColumn Header="Alliance" Binding="{Binding Alliance}" Width="80"/>
+                <DataGridTextColumn Header="Team" Binding="{Binding TeamNumber}" Width="100"/>
+                <DataGridTextColumn Header="MainAuto" Binding="{Binding MainAutoTask}" Width="80"/>
+                <DataGridTextColumn Header="Auto1" Binding="{Binding AutoTask1}" Width="80"/>
+                <DataGridTextColumn Header="Auto2" Binding="{Binding AutoTask2}" Width="80"/>
+                <DataGridTextColumn Header="MainTele" Binding="{Binding MainTeleOpTask}" Width="80"/>
+                <DataGridTextColumn Header="Tele1" Binding="{Binding TeleOpTask1}" Width="80"/>
+                <DataGridTextColumn Header="Tele2" Binding="{Binding TeleOpTask2}" Width="80"/>
+                <DataGridTextColumn Header="Climb" Binding="{Binding ClimbLevel}" Width="80"/>
+                <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="200"/>
+                <DataGridTextColumn Header="Recorder" Binding="{Binding RecorderUsername}" Width="140"/>
+                <DataGridTemplateColumn Header="Actions" Width="120">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Button Content="Edit" Padding="6,2" Click="Edit_Click" Tag="{Binding Id}"
+                                        Visibility="{Binding CanEdit, Converter={StaticResource BoolToVis}}" Margin="4,0"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

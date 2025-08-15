@@ -1,0 +1,95 @@
+﻿<Page x:Class="ScoutingHelper.Views.RecordMatchPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+      Title="Record Match">
+    <ScrollViewer>
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Match Round:" VerticalAlignment="Center" />
+            <ComboBox x:Name="RoundBox" Width="80"/>
+            <TextBlock Text="Alliance:" VerticalAlignment="Center" />
+            <ComboBox x:Name="AllianceBox" Width="100">
+                <ComboBoxItem Content="Red" />
+                <ComboBoxItem Content="Blue" />
+            </ComboBox>
+        </StackPanel>
+
+        <Grid Grid.Row="1" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Team A -->
+            <GroupBox Header="Team A (Left)" Grid.Column="0">
+                <StackPanel>
+                    <TextBlock Text="Team Number" />
+                    <TextBox x:Name="TeamABox" />
+                    <TextBlock Text="Main Auto Task" />
+                    <ComboBox x:Name="TeamAMainAuto" Background="#2D2D2D" BorderBrush="#696969" Foreground="#E1E1E1">
+                        <ComboBoxItem Content="1" Background="#2D2D2D" BorderBrush="#696969" Foreground="#E1E1E1"/>
+                        <ComboBoxItem Content="2" Background="#2D2D2D" BorderBrush="#696969" Foreground="#E1E1E1"/>
+                    </ComboBox>
+                    <TextBlock Text="Main TeleOp Task" />
+                    <ComboBox x:Name="TeamAMainTele" Background="#2D2D2D" BorderBrush="#696969" Foreground="#E1E1E1">
+                        <ComboBoxItem Content="1" />
+                        <ComboBoxItem Content="2" />
+                    </ComboBox>
+
+                    <TextBlock Text="Auto Task 1" />
+                    <xctk:IntegerUpDown x:Name="A_Auto1" Minimum="0" Maximum="500" Value="0" Background="#2D2D2D" BorderBrush="#696969" Foreground="#E1E1E1"/>
+                    <TextBlock Text="Auto Task 2" />
+                    <xctk:IntegerUpDown x:Name="A_Auto2" Minimum="0" Maximum="500" Value="0" Background="#2D2D2D" BorderBrush="#696969" Foreground="#E1E1E1"/>
+                    <TextBlock Text="TeleOp Task 1" />
+                    <xctk:IntegerUpDown x:Name="A_Tele1" Minimum="0" Maximum="500" Value="0" Background="#2D2D2D" BorderBrush="#696969" Foreground="#E1E1E1"/>
+                    <TextBlock Text="TeleOp Task 2" />
+                    <xctk:IntegerUpDown x:Name="A_Tele2" Minimum="0" Maximum="500" Value="0" Background="#2D2D2D" BorderBrush="#696969" Foreground="#E1E1E1"/>
+                    <TextBlock Text="Climb Level" />
+                    <xctk:IntegerUpDown x:Name="A_Climb" Minimum="0" Maximum="10" Value="0" Background="#2D2D2D" BorderBrush="#696969" Foreground="#E1E1E1"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Team B -->
+            <GroupBox Header="Team B (Right)" Grid.Column="1">
+                <StackPanel>
+                    <TextBlock Text="Team Number" />
+                    <TextBox x:Name="TeamBBox" />
+                    <TextBlock Text="Main Auto Task" />
+                    <ComboBox x:Name="TeamBMainAuto" Background="#2D2D2D" BorderBrush="#696969" Foreground="#E1E1E1">
+                        <ComboBoxItem Content="1" />
+                        <ComboBoxItem Content="2" />
+                    </ComboBox>
+                    <TextBlock Text="Main TeleOp Task" />
+                    <ComboBox x:Name="TeamBMainTele" Background="#2D2D2D" BorderBrush="#696969" Foreground="#E1E1E1">
+                        <ComboBoxItem Content="1" />
+                        <ComboBoxItem Content="2" />
+                    </ComboBox>
+
+                    <TextBlock Text="Auto Task 1" />
+                    <xctk:IntegerUpDown x:Name="B_Auto1" Minimum="0" Maximum="500" Value="0" Background="#2D2D2D" BorderBrush="#696969" Foreground="#E1E1E1"/>
+                    <TextBlock Text="Auto Task 2" />
+                    <xctk:IntegerUpDown x:Name="B_Auto2" Minimum="0" Maximum="500" Value="0" Background="#2D2D2D" BorderBrush="#696969" Foreground="#E1E1E1"/>
+                    <TextBlock Text="TeleOp Task 1" />
+                    <xctk:IntegerUpDown x:Name="B_Tele1" Minimum="0" Maximum="500" Value="0" Background="#2D2D2D" BorderBrush="#696969" Foreground="#E1E1E1"/>
+                    <TextBlock Text="TeleOp Task 2" />
+                    <xctk:IntegerUpDown x:Name="B_Tele2" Minimum="0" Maximum="500" Value="0" Background="#2D2D2D" BorderBrush="#696969" Foreground="#E1E1E1"/>
+                    <TextBlock Text="Climb Level" />
+                    <xctk:IntegerUpDown x:Name="B_Climb" Minimum="0" Maximum="10" Value="0" Background="#2D2D2D" BorderBrush="#696969" Foreground="#E1E1E1"/>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,12,0,0">
+            <TextBlock Text="Notes" />
+            <TextBox x:Name="NotesBox" Height="80" AcceptsReturn="True" />
+            <Button Content="Submit Records" Click="Submit_Click" HorizontalAlignment="Left" Margin="0,8" Style="{StaticResource RoundButtonStyle}"/>
+        </StackPanel>
+    </Grid>
+    </ScrollViewer>
+</Page>

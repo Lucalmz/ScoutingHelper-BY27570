@@ -1,0 +1,106 @@
+﻿<Window x:Class="ScoutingHelper.Views.ManageMatchWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Manage Members And Requests" Height="520" Width="1120" Background="Black"
+        WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <!-- ListBoxItem hover/selected style – 使用项目中已有资源 HoverBackground / Brush.PrimaryDark / Brush.Text -->
+        <Style x:Key="ListBoxItemHoverStyle" TargetType="ListBoxItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource HoverBackground}"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource Brush.PrimaryDark}"/>
+                    <Setter Property="Foreground" Value="{StaticResource Brush.Text}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Pending Join Requests -->
+        <GroupBox Header="Pending Join Requests" Margin="0,0,6,0">
+            <DockPanel>
+                <ListBox x:Name="RequestsList"
+                         Margin="0,6,0,0"
+                         ItemContainerStyle="{StaticResource ListBoxItemHoverStyle}"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="30"/>
+                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="200"/>
+                                </Grid.ColumnDefinitions>
+
+                                <TextBlock Grid.Column="0" Text="{Binding Id}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="{Binding ApplicantUsername}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="{Binding Note}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+
+                                <!-- Actions area on the right for this request -->
+                                <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Content="Approve" Width="73" Margin="0,3,0,0"
+                                            Tag="{Binding Id}"
+                                            Click="Approve_Click" Style="{StaticResource RoundButtonStyle}"/>
+                                    <Button Content="Reject" Width="70" Margin="6,3,0,0"
+                                            Tag="{Binding Id}"
+                                            Click="Reject_Click" Style="{StaticResource RoundButtonStyle}"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </GroupBox>
+
+        <!-- Members -->
+        <GroupBox Header="Members" Grid.Column="1" Margin="6,0,0,0">
+            <DockPanel>
+                <ListBox x:Name="MembersList"
+                         Margin="0,6,0,0"
+                         ItemContainerStyle="{StaticResource ListBoxItemHoverStyle}"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="20"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="200"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- expects item to have 'member' and 'user' properties -->
+                                <TextBlock Grid.Column="0" Text="{Binding user.Id}" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="{Binding user.Username}" VerticalAlignment="Center"/>
+
+                                <!-- Actions area for this member -->
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Content="Remove" Width="72"
+                                            Tag="{Binding member.Id}"
+                                            Click="Remove_Click" Style="{StaticResource RoundButtonStyle}"/>
+                                    <Button Content="Promote" Width="72" Margin="6,0,0,0"
+                                            Tag="{Binding member.Id}"
+                                            Click="Promote_Click" Style="{StaticResource RoundButtonStyle}"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </GroupBox>
+    </Grid>
+</Window>
